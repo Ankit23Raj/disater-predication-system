@@ -1142,6 +1142,492 @@
             background: rgba(255, 255, 255, 0.2);
             color: #ffffff;
         }
+
+        /* ── Dark Mode Command Center Theme ── */
+        body.dark-mode {
+            --bg-light: #080d1a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #0f172a;
+            --card-border: rgba(255, 255, 255, 0.1);
+            background: #080d1a !important;
+            color: #f8fafc !important;
+        }
+
+        body.dark-mode .header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .nav-brand h1 { color: #f8fafc; }
+        body.dark-mode .card, body.dark-mode .prediction-panel, body.dark-mode .results-section,
+        body.dark-mode .chart-card, body.dark-mode .status-card, body.dark-mode .regional-map,
+        body.dark-mode .map-container, body.dark-mode .alert-item, body.dark-mode .tab-switcher {
+            background: #0f172a;
+            border-color: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+        }
+
+        body.dark-mode .status-card.safe { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+        body.dark-mode .status-card.warning { background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); }
+        body.dark-mode .status-card.info { background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3); }
+
+        body.dark-mode input, body.dark-mode select {
+            background: #1e293b;
+            color: #f8fafc;
+            border-color: #334155;
+        }
+
+        body.dark-mode .user-pill {
+            background: #1e293b;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+
+        body.dark-mode .user-dropdown {
+            background: #0f172a;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+
+        body.dark-mode .user-dropdown-item {
+            color: #f8fafc;
+        }
+
+        body.dark-mode .user-dropdown-item:hover {
+            background: #1e293b;
+        }
+
+        /* ── Header Controls (Theme, Sound, Live Stream) ── */
+        .header-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .header-btn:hover {
+            border-color: var(--flood-primary);
+            color: var(--flood-primary);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .header-btn.active {
+            background: var(--flood-primary);
+            border-color: var(--flood-primary);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .live-btn {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+
+        .live-btn.pulsing {
+            background: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.5);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            display: inline-block;
+        }
+
+        .live-btn.pulsing .live-dot {
+            animation: pulseDot 1s infinite alternate;
+        }
+
+        @keyframes pulseDot {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.6); opacity: 0.4; }
+        }
+
+        /* ── Preset Scenarios Chips ── */
+        .preset-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            padding: 10px 14px;
+            background: rgba(59, 130, 246, 0.04);
+            border: 1px dashed var(--card-border);
+            border-radius: 12px;
+        }
+
+        .preset-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .scenario-chip {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .scenario-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .scenario-chip.danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .scenario-chip.warning:hover {
+            border-color: var(--warning);
+            color: var(--warning);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .scenario-chip.safe:hover {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        /* ── Dual Inputs (Slider + Number Box) ── */
+        .interactive-form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .interactive-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .interactive-header label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .live-val-badge {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--flood-primary);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dual-control-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .interactive-range {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            outline: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        body.dark-mode .interactive-range {
+            background: #334155;
+        }
+
+        .interactive-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--flood-primary);
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .interactive-range::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
+            box-shadow: 0 0 14px rgba(59, 130, 246, 0.8);
+        }
+
+        .interactive-num {
+            width: 78px !important;
+            padding: 6px 8px !important;
+            text-align: right;
+            font-size: 0.9rem !important;
+            font-weight: 700 !important;
+            border-radius: 8px !important;
+        }
+
+        /* ── Interactive Map HUD & Tooltips ── */
+        .map-point {
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .map-point:hover {
+            transform: scale(1.6);
+            z-index: 50;
+        }
+
+        .station-hud-card {
+            background: var(--card-bg);
+            border: 1px solid var(--flood-primary);
+            border-radius: 12px;
+            padding: 12px 16px;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            z-index: 100;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            animation: fadeInDown 0.2s ease;
+        }
+
+        .station-hud-card h5 {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .station-hud-card p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .hud-action-btn {
+            background: var(--flood-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .hud-action-btn:hover {
+            background: #2563eb;
+        }
+
+        /* ── Emergency Action Protocol Checklist ── */
+        .protocol-box {
+            margin-top: 1.5rem;
+            padding: 16px;
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+        }
+
+        .protocol-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .protocol-header h4 {
+            margin: 0;
+            font-size: 0.92rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .readiness-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        body.dark-mode .progress-track {
+            background: #334155;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            transition: width 0.3s ease;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--flood-primary);
+        }
+
+        .checklist-item.checked {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .copy-advisory-btn {
+            margin-top: 8px;
+            width: 100%;
+            background: transparent;
+            border: 1px dashed var(--flood-primary);
+            color: var(--flood-primary);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .copy-advisory-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* ── Multi-Hazard Barometer (Overview) ── */
+        .barometer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin: 2rem 0;
+        }
+
+        .barometer-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .barometer-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            border-color: var(--flood-primary);
+        }
+
+        .barometer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .barometer-top h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .barometer-val {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 4px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .barometer-btn {
+            margin-top: 10px;
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .barometer-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--flood-primary);
+            border-color: var(--flood-primary);
+        }
     </style>
 </head>
 <body>
@@ -1162,6 +1648,22 @@
             <li><a href="#storm"       class="nav-link">Storm</a></li>
         </ul>
         <div class="nav-actions">
+            <!-- Live Simulation Mode -->
+            <button type="button" class="header-btn live-btn" id="liveStreamToggleBtn" onclick="toggleLiveSimulation()" title="Toggle Real-Time Telemetry Stream">
+                <span class="live-dot"></span>
+                <span id="liveBtnText">Live Stream</span>
+            </button>
+
+            <!-- Sound FX Toggle -->
+            <button type="button" class="header-btn" id="soundToggleBtn" onclick="toggleSoundFX()" title="Toggle Mission Audio FX">
+                <i class="fas fa-volume-up" id="soundIcon"></i>
+            </button>
+
+            <!-- Night Ops Dark Theme Toggle -->
+            <button type="button" class="header-btn" id="themeToggleBtn" onclick="toggleThemeMode()" title="Switch Light / Dark Command Center">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+
             <!-- Signed Out state -->
             <button class="auth-nav-btn" id="openAuthModalBtn" onclick="openAuthModal()">
                 <i class="fas fa-user-circle"></i>
@@ -1223,6 +1725,69 @@
             <div class="hero-stat">
                 <span class="stat-number" style="color:var(--success)">2,103</span>
                 <span class="stat-label">Monitoring Stations</span>
+            </div>
+        </div>
+
+        <!-- Live Multi-Hazard Threat Barometer -->
+        <div class="barometer-grid">
+            <div class="barometer-card" style="border-top: 3px solid var(--flood-primary);">
+                <div class="barometer-top">
+                    <h3><i class="fas fa-water" style="color:var(--flood-primary);"></i> Hydrological Flood</h3>
+                    <span class="readiness-pill" id="baro-flood-tag">Live Sensor</span>
+                </div>
+                <div class="barometer-val" id="baro-flood-val" style="color:var(--flood-primary);">32%</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+                    <span>River Level: <strong id="baro-flood-sub">4.2m</strong></span>
+                    <span id="baro-flood-lvl">Moderate</span>
+                </div>
+                <button type="button" class="barometer-btn" onclick="switchTab('flood')">
+                    <span>Inspect Flood Grid</span> <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="barometer-card" style="border-top: 3px solid var(--eq-primary);">
+                <div class="barometer-top">
+                    <h3><i class="fas fa-mountain" style="color:var(--eq-primary);"></i> Seismic Activity</h3>
+                    <span class="readiness-pill" id="baro-eq-tag">Station Online</span>
+                </div>
+                <div class="barometer-val" id="baro-eq-val" style="color:var(--eq-primary);">M 2.1</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+                    <span>Tremors: <strong id="baro-eq-sub">8/hr</strong></span>
+                    <span id="baro-eq-lvl">Normal</span>
+                </div>
+                <button type="button" class="barometer-btn" onclick="switchTab('earthquake')">
+                    <span>Inspect Seismograph</span> <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="barometer-card" style="border-top: 3px solid var(--wildfire-primary);">
+                <div class="barometer-top">
+                    <h3><i class="fas fa-fire" style="color:var(--wildfire-primary);"></i> Wildfire Threat</h3>
+                    <span class="readiness-pill" id="baro-wf-tag">Thermal IR</span>
+                </div>
+                <div class="barometer-val" id="baro-wf-val" style="color:var(--wildfire-primary);">Low</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+                    <span>Dryness: <strong id="baro-wf-sub">0.74</strong></span>
+                    <span id="baro-wf-lvl">Temp 32°C</span>
+                </div>
+                <button type="button" class="barometer-btn" onclick="switchTab('wildfire')">
+                    <span>Inspect Fire Index</span> <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="barometer-card" style="border-top: 3px solid var(--storm-primary);">
+                <div class="barometer-top">
+                    <h3><i class="fas fa-wind" style="color:var(--storm-primary);"></i> Cyclone / Storm</h3>
+                    <span class="readiness-pill" id="baro-st-tag">Doppler Buoy</span>
+                </div>
+                <div class="barometer-val" id="baro-st-val" style="color:var(--storm-primary);">Cat 1</div>
+                <div style="font-size:0.82rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+                    <span>Wind: <strong id="baro-st-sub">85 km/h</strong></span>
+                    <span id="baro-st-lvl">980 hPa</span>
+                </div>
+                <button type="button" class="barometer-btn" onclick="switchTab('storm')">
+                    <span>Inspect Ocean Buoy</span> <i class="fas fa-arrow-right"></i>
+                </button>
             </div>
         </div>
     </section>
